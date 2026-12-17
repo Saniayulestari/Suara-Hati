@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ffb8d2">
+<title>Suara hati</title>
+<meta name="claude:search" content="Buku harian pastel untuk menulis catatan dan curhat dalam bahasa Indonesia. Pilih mood dengan emoji, simpan tulisan, atau lepaskan curhatan agar terbang dan hilang.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e6fb;--card:#fff;--ink:#3b3566;--soft:#6f699a;--pink:#ffb8d2;--mint:#bdeedb;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211e38;--card:#2d2950;--ink:#f1efff;--soft:#b7b1dd;--pink:#8c4668;--mint:#2f6655;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#211e38;--card:#2d2950;--ink:#f1efff;--soft:#b7b1dd;--pink:#8c4668;--mint:#2f6655;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,sans-serif}
+main{max-width:480px;margin:auto;padding:20px 16px}
+h1{font:700 2.4rem Gaegu,cursive;margin:0 0 12px}
+.card{background:var(--card);border-radius:24px 24px 24px 6px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+button{font:800 .95rem Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:99px;padding:8px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--pink);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ink)}
+#mood button{font-size:1.5rem;flex:1;padding:6px}
+textarea{width:100%;min-height:52vh;line-height:32px;resize:vertical;background-image:repeating-linear-gradient(transparent 0 31px,rgba(143,127,214,.35) 31px 32px);background-attachment:local;background-position:0 12px;border:2px dashed var(--soft);border-radius:16px;background:transparent;color:var(--ink);font:inherit;padding:12px;margin-bottom:10px}
+#simpan{background:var(--mint)}
+small{color:var(--soft)}
+p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.terbang{animation:t 1s forwards}
+#maskot{width:170px;height:90px;margin:44px auto 20px;border-radius:99px;background:var(--pink);font-size:1.8rem;line-height:90px;position:relative}
+#maskot::before{content:"";position:absolute;width:90px;height:70px;left:40px;top:-32px;border-radius:50%;background:var(--pink);z-index:-1}
+#maskot{z-index:0;isolation:isolate}
+@keyframes t{to{transform:translateY(-200px) rotate(8deg) scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.terbang{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<main id="sampul">
+<div style="background:var(--pink);border-left:18px solid var(--ink);border-radius:8px 28px 28px 8px;min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:16px">
+<svg viewBox="0 0 240 240" style="width:100%;max-width:260px" role="img" aria-label="Kartun perempuan lucu sedang tersenyum">
+<circle cx="120" cy="120" r="112" fill="#fff3b8"/>
+<g fill="#5a3527"><circle cx="48" cy="88" r="27"/><circle cx="192" cy="88" r="27"/><circle cx="120" cy="112" r="76"/></g>
+<path d="M70 222Q78 170 120 170T170 222Q120 242 70 222Z" fill="#8f7fd6"/>
+<ellipse cx="120" cy="128" rx="60" ry="54" fill="#ffd9c4"/>
+<path d="M58 122C55 48 185 48 182 122C160 116 140 102 132 80C118 104 88 118 58 122Z" fill="#5a3527"/>
+<g fill="#2b1d35"><ellipse cx="96" cy="134" rx="9" ry="12"/><ellipse cx="144" cy="134" rx="9" ry="12"/></g>
+<g fill="#fff"><circle cx="99" cy="129" r="4"/><circle cx="147" cy="129" r="4"/></g>
+<g fill="#ff9fb5"><ellipse cx="78" cy="152" rx="10" ry="6"/><ellipse cx="162" cy="152" rx="10" ry="6"/></g>
+<path d="M108 154Q120 170 132 154Z" fill="#c2476b"/>
+<g fill="#ff6f9f"><path d="M160 66L136 52V80ZM160 66L184 52V80Z"/><circle cx="160" cy="66" r="8"/></g>
+</svg>
+<h1>Suara hati</h1>
+<b style="font:700 1.8rem Gaegu,cursive">Sani ayu lestari</b>
+<button id="bukaSampul">Buka buku 🎀</button>
+</div>
+</main>
+<main id="gerbang">
+<section class="card">
+<p id="pesan"></p>
+<div class="row"><input id="pin" type="password" inputmode="numeric" maxlength="4" aria-label="PIN 4 angka" style="width:8em;font:inherit;padding:8px;border-radius:12px"><button id="buka">Buka</button></div>
+<button id="lupa">Lupa PIN</button>
+</section>
+</main>
+<main id="isi" hidden>
+<button id="kunci">Kunci 🔒</button>
+<h1>☁️ Suara hati</h1>
+<nav class="row" id="nav"><button>🏠 Beranda</button><button>✏️ Tulis</button><button>📖 Riwayat</button><button>🗓️ Kalender</button><button>🫙 Syukur</button><button>🌠 Impian</button></nav>
+<section class="card" id="impian"></section>
+<section class="card" id="syukur" style="text-align:center"><div style="font-size:3rem">🫙</div><p id="isiToples"></p><textarea id="baik" aria-label="Hal baik hari ini" placeholder="Satu hal baik hari ini..." style="min-height:70px"></textarea><button id="masuk">Masukkan ke toples ⭐</button></section>
+<section class="card" id="kalender">
+<div class="row" style="justify-content:space-between;align-items:center"><button id="lalu" aria-label="Bulan sebelumnya">‹</button><b id="bulan"></b><button id="depan" aria-label="Bulan berikutnya">›</button></div>
+<div id="grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center"></div>
+<small>Emoji menunjukkan mood terakhir yang kamu simpan di hari itu.</small>
+</section>
+<section class="card" id="beranda" style="text-align:center">
+<div id="maskot" aria-hidden="true">◕ ᴗ ◕</div>
+<p id="sapa"></p>
+<button id="mulai">Mulai cerita 💌</button>
+<p><b>Ruang kecil untuk suara hati istri 🌷</b><br>Tempat menaruh lelah, syukur, rindu, dan harapan yang belum sempat terucap.</p>
+<div style="background:var(--bg);border-radius:18px;padding:12px"><small>Bisikan untuk istri hari ini</small><p id="bisik"></p><button id="lain">Bisikan lain ✨</button></div>
+</section>
+<section class="card" id="tulis">
+<div class="row" id="jenis"><button aria-pressed="true">Suara Hati Istri</button><button aria-pressed="false">Curhat</button></div>
+<div class="row" id="mood" aria-label="Pilih mood"></div>
+<div class="row"><button id="musik">🎵 Putar musik</button><label><small>atau pilih lagumu:</small> <input type="file" id="lagu" accept="audio/*" multiple style="max-width:100%"></label></div>
+<textarea id="teks" placeholder="Hari ini kamu lagi mikirin apa?" aria-label="Tulisanmu"></textarea>
+<label class="row"><small>📷 Tambah foto:</small> <input type="file" id="foto" accept="image/*" style="max-width:100%"></label><img id="pratinjau" alt="Foto yang dipilih" hidden style="max-width:100%;border-radius:16px">
+<div class="row"><button id="simpan">Simpan</button><button id="lepas">Lepaskan 🎈</button></div>
+<small id="info" role="status">“Lepaskan” menghapus tulisan tanpa menyimpannya.</small>
+</section>
+<div id="daftar"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),K='bukuCurhat';
+let data=[],jenis='Suara Hati Istri',mood='😊';
+try{data=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const simpanData=()=>{try{localStorage.setItem(K,JSON.stringify(data));return true}catch(e){return false}};
+const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+const pilih=(box,b)=>[...box.children].forEach(c=>c.setAttribute('aria-pressed',c===b));
+['😊','🥰','😐','😢','😡','😴'].forEach((m,i)=>{const b=el('button',m);b.setAttribute('aria-pressed',!i);b.onclick=()=>{mood=m;pilih($('#mood'),b)};$('#mood').append(b)});
+[...$('#jenis').children].forEach(b=>b.onclick=()=>{jenis=b.textContent;pilih($('#jenis'),b)});
+function tampil(){
+ const d=$('#daftar');d.textContent='';
+ if(!data.length){d.append(el('small','Belum ada tulisan. Mulai dari satu kalimat saja.'));return}
+ data.forEach((n,i)=>{const c=el('article');c.className='card';
+  const h=el('button','Hapus');h.onclick=()=>{if(h.textContent==='Hapus'){h.textContent='Yakin hapus?';return}data.splice(i,1);simpanData();tampil()};
+  const p=el('p',n.teks),u=el('button','Edit ✏️');
+  u.onclick=()=>{const a=el('textarea'),s=el('button','Simpan perubahan'),b=el('button','Batal');a.value=n.teks;a.setAttribute('aria-label','Edit tulisan');a.style.minHeight='35vh';
+   s.onclick=()=>{const t=a.value.trim();if(!t)return;n.teks=t;if(!simpanData()){s.textContent='Gagal disimpan di HP ini';return}tampil()};b.onclick=tampil;
+   p.replaceWith(a);u.replaceWith(s);h.replaceWith(b)};
+  c.append(el('small',n.mood+' '+n.jenis+', '+n.waktu),p,u,' ',h);if(n.foto){const g=el('img');g.src=n.foto;g.alt='Foto catatan';g.style.cssText='display:block;max-width:100%;border-radius:16px;margin-bottom:8px';p.after(g)}d.append(c)});
+}
+let foto='';
+function aturFoto(f){foto=f;const g=$('#pratinjau');g.hidden=!f;if(f)g.src=f;else{g.removeAttribute('src');$('#foto').value=''}}
+$('#foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const b=await createImageBitmap(f),s=Math.min(1,800/Math.max(b.width,b.height)),c=el('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);aturFoto(c.toDataURL('image/jpeg',.7))}
+ catch(x){aturFoto('');$('#info').textContent='Foto ini tidak bisa dibuka, coba foto lain.'}};
+$('#simpan').onclick=()=>{const t=$('#teks').value.trim();if(!t&&!foto){$('#info').textContent='Tulis sesuatu dulu, ya.';return}
+ data.unshift({foto,tgl:Date.now(),jenis,mood,teks:t,waktu:new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})});
+ if(!simpanData()){data.shift();$('#info').textContent='Gagal menyimpan, memori buku mungkin penuh. Coba tanpa foto atau hapus tulisan lama.';return}
+ $('#info').textContent='Tersimpan 💜';aturFoto('');
+ $('#teks').value='';tampil();buka(2)};
+$('#lepas').onclick=()=>{if(!$('#teks').value.trim())return;const c=$('#tulis');c.classList.add('terbang');
+ setTimeout(()=>{aturFoto('');$('#teks').value='';c.classList.remove('terbang');$('#info').textContent='Sudah dilepaskan. Tarik napas dulu, ya.'},1000)};
+tampil();
+function buka(i){if(i===3)kalender();
+ ['#beranda','#tulis','#daftar','#kalender','#syukur','#impian'].forEach((s,j)=>$(s).hidden=i!==j);pilih($('#nav'),$('#nav').children[i]);
+ const j=new Date().getHours();$('#sapa').textContent='Selamat '+(j<11?'pagi':j<15?'siang':j<18?'sore':'malam')+'! Kamu sudah punya '+data.length+' tulisan.'}
+[...$('#nav').children].forEach((b,i)=>b.onclick=()=>buka(i));
+$('#mulai').onclick=()=>buka(1);
+let geser=0;
+function kalender(){const s=new Date(),a=new Date(s.getFullYear(),s.getMonth()+geser,1),g=$('#grid');g.textContent='';
+ $('#bulan').textContent=a.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+ ['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(h=>g.append(el('small',h)));
+ for(let k=0;k<a.getDay();k++)g.append(el('span'));
+ const akhir=new Date(a.getFullYear(),a.getMonth()+1,0).getDate();
+ for(let t=1;t<=akhir;t++){const hari=new Date(a.getFullYear(),a.getMonth(),t).toDateString(),n=data.find(x=>x.tgl&&new Date(x.tgl).toDateString()===hari);g.append(el('span',n?n.mood:String(t)))}}
+$('#lalu').onclick=()=>{geser--;kalender()};
+$('#depan').onclick=()=>{geser++;kalender()};
+const S='bukuCurhatSyukur';let toples=[];
+try{toples=JSON.parse(localStorage.getItem(S))||[]}catch(e){}
+function isiToples(){$('#isiToples').textContent=toples.length?'⭐ '+toples.length+' hal baik tersimpan\nTerakhir: '+toples[0]:'Toplesnya masih kosong.'}
+$('#masuk').onclick=()=>{const t=$('#baik').value.trim();if(!t)return;toples.unshift(t);try{localStorage.setItem(S,JSON.stringify(toples))}catch(e){}$('#baik').value='';isiToples()};
+isiToples();
+let ac,putar,sumber;
+let sesi=0;
+function stopMusik(){sesi++;clearInterval(putar);putar=null;if(sumber){sumber.onended=null;sumber.stop();sumber=null}$('#musik').textContent='🎵 Putar musik'}
+function siap(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}
+function nada(f,v=.09,p=2){const o=ac.createOscillator(),g=ac.createGain(),d=ac.createDelay(),e=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+.06);g.gain.exponentialRampToValueAtTime(.001,t+p);d.delayTime.value=.36;e.gain.value=.25;o.connect(g);g.connect(ac.destination);g.connect(d).connect(e).connect(ac.destination);o.start(t);o.stop(t+p)}
+$('#musik').onclick=()=>{if(putar||sumber){stopMusik();return}siap();const ak=[[220,262,330],[175,220,262],[262,330,392],[196,247,294]],mel=[659,587,523,494,440,523,659,0,784,659,587,523,587,0,494,0];let i=0;const main=()=>{const a=ak[Math.floor(i/8)%4];nada(a[[0,1,2,1][i%4]],.07,1.6);if(i%8===0)nada(a[0]/2,.1,3.5);if(i%2===0&&mel[i/2%16])nada(mel[i/2%16],.08,2.4);i++};main();putar=setInterval(main,420);$('#musik').textContent='⏸ Hentikan musik'};
+function gudang(mode,aksi){return new Promise((ok,no)=>{const r=indexedDB.open('bukuCurhatLagu',1);r.onupgradeneeded=()=>r.result.createObjectStore('l');r.onerror=no;r.onsuccess=()=>{const t=r.result.transaction('l',mode),q=aksi(t.objectStore('l'));t.oncomplete=()=>ok(q.result);t.onerror=no}})}
+async function mainLagu(list,i=0,gagal=0){stopMusik();siap();const s=sesi;$('#musik').textContent='⏸ Hentikan musik';let b;
+ try{b=await ac.decodeAudioData(await list[i].arrayBuffer())}catch(x){if(s!==sesi)return;if(gagal+1>=list.length){stopMusik();throw x}return mainLagu(list,(i+1)%list.length,gagal+1)}
+ if(s!==sesi||$('#isi').hidden)return;sumber=ac.createBufferSource();sumber.buffer=b;sumber.connect(ac.destination);sumber.onended=()=>mainLagu(list,(i+1)%list.length).catch(()=>{});sumber.start()}
+async function otomatis(){siap();try{const f=await gudang('readonly',s=>s.get('lagu'));if(f){await mainLagu([].concat(f));return}}catch(x){}if(!putar&&!sumber&&!$('#isi').hidden)$('#musik').click()}
+$('#lagu').onchange=async e=>{const f=[...e.target.files];if(!f.length)return;
+ try{await mainLagu(f)}catch(x){$('#info').textContent='Lagu ini tidak bisa diputar, coba file MP3 lain.';return}
+ try{await gudang('readwrite',s=>s.put(f,'lagu'));$('#info').textContent='Lagu tersimpan dan akan diputar otomatis 🎶'}catch(x){$('#info').textContent='Lagu diputar, tapi tidak bisa disimpan di HP ini.'}
+ e.target.value=''};
+const L='bukuCurhatDaftar';let daftar={impian:[],biasa:[]};
+try{daftar=JSON.parse(localStorage.getItem(L))||daftar}catch(e){}
+function isiDaftar(){for(const [id,judul] of [['impian','Daftar impianku 🌠']]){
+ const s=$('#'+id),hari=new Date().toDateString(),simpan=()=>{try{localStorage.setItem(L,JSON.stringify(daftar))}catch(e){}isiDaftar()};s.textContent='';
+ const inp=el('input'),tb=el('button','Tambah');inp.setAttribute('aria-label',judul);inp.style.cssText='font:inherit;padding:8px;border-radius:12px;max-width:100%';
+ tb.onclick=()=>{const t=inp.value.trim();if(t){daftar[id].push({t});simpan()}};
+ const r=el('div');r.className='row';r.append(inp,tb);s.append(el('b',judul),r);
+ daftar[id].forEach(x=>{const ok=id==='impian'?x.ok:x.ok===hari,b=el('button',(ok?'✅ ':'⬜ ')+x.t);b.style.cssText='display:block;margin-bottom:6px';b.onclick=()=>{x.ok=ok?null:id==='impian'?true:hari;simpan()};s.append(b)})}}
+isiDaftar();
+const bisikan=['Kamu mengurus banyak hal. Jangan lupa mengurus hatimu juga.','Lelahmu nyata, dan kamu boleh beristirahat.','Kamu seorang istri, dan tetap dirimu sendiri.','Yang belum sanggup diucapkan, boleh ditulis dulu.','Rumah juga butuh kamu yang merasa didengar.','Hari ini tidak harus sempurna.','Minta dipeluk atau dibantu itu boleh sekali.'];
+let urut=new Date().getDate();
+const bisik=()=>{$('#bisik').textContent=bisikan[urut%bisikan.length]};
+$('#lain').onclick=()=>{urut++;bisik()};bisik();
+const P='bukuCurhatPin';
+let pin=null;
+try{pin=localStorage.getItem(P)}catch(e){}
+function kunci(){stopMusik();buka(0);$('#isi').hidden=true;$('#gerbang').hidden=false;$('#pin').value='';$('#lupa').hidden=!pin;$('#lupa').textContent='Lupa PIN';$('#pesan').textContent=pin?'Masukkan PIN kamu.':'Buat PIN 4 angka untuk bukumu.'}
+$('#buka').onclick=()=>{const v=$('#pin').value;
+ if(!/^\d{4}$/.test(v)){$('#pesan').textContent='PIN harus 4 angka.';return}
+ if(pin&&v!==pin){$('#pesan').textContent='PIN salah, coba lagi.';return}
+ if(!pin){pin=v;try{localStorage.setItem(P,v)}catch(e){}}
+ $('#gerbang').hidden=true;$('#isi').hidden=false;if(!putar&&!sumber)otomatis()};
+$('#pin').onkeydown=e=>{if(e.key==='Enter')$('#buka').click()};
+$('#kunci').onclick=kunci;
+$('#lupa').onclick=()=>{const b=$('#lupa');if(b.textContent==='Lupa PIN'){b.textContent='Hapus semua tulisan dan PIN?';return}
+ try{localStorage.removeItem(P);localStorage.removeItem(K);localStorage.removeItem(S);toples=[];isiToples();try{localStorage.removeItem(L)}catch(e){}daftar={impian:[],biasa:[]};isiDaftar()}catch(e){}pin=null;data=[];$('#teks').value='';tampil();kunci()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('#sampul').hidden)kunci()});
+kunci();
+$('#gerbang').hidden=true;
+$('#bukaSampul').onclick=()=>{$('#sampul').hidden=true;$('#gerbang').hidden=false};
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
